@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologia 2026 — Apresentação Escolar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --dark: #0a0a0f;
+            --card: rgba(255,255,255,0.03);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: #e2e8f0;
+        }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+        
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .accent-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59,130,246,0.3);
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .tech-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+            border: 3px solid var(--dark);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6, transparent);
+            transform: translateX(-50%);
+        }
+        
+        .tab-btn {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active {
+            border-bottom-color: #3b82f6;
+            color: #fff;
+        }
+        
+        .hidden-section { display: none; }
+        .visible-section { display: block; animation: fadeIn 0.4s ease; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        
+        .glow {
+            box-shadow: 0 0 30px rgba(59,130,246,0.15);
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 glass border-b border-white/5">
+        <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                    <span class="text-white text-sm font-bold">T</span>
+                </div>
+                <span class="font-bold text-lg tracking-tight">Tech<span class="text-blue-400">2026</span></span>
+            </div>
+            <nav class="flex gap-6 text-sm">
+                <button onclick="showTab('inicio')" class="tab-btn active text-gray-400 hover:text-white pb-1" id="tab-inicio">Início</button>
+                <button onclick="showTab('areas')" class="tab-btn text-gray-400 hover:text-white pb-1" id="tab-areas">Áreas</button>
+                <button onclick="showTab('futuro')" class="tab-btn text-gray-400 hover:text-white pb-1" id="tab-futuro">Futuro</button>
+                <button onclick="showTab('impacto')" class="tab-btn text-gray-400 hover:text-white pb-1" id="tab-impacto">Impacto</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO / INÍCIO -->
+    <section id="inicio" class="visible-section pt-24 pb-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Hero -->
+            <div class="text-center mb-16 pt-8">
+                <div class="inline-block mb-4 px-4 py-1.5 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/20 text-blue-400 tracking-wider uppercase">
+                    Apresentação Escolar • 2026
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    <span class="gradient-text">A Revolução</span><br>
+                    <span class="accent-gradient">Tecnológica</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Como a tecnologia está transformando a educação, o trabalho e a sociedade em 2026. 
+                    Da Inteligência Artificial à Realidade Virtual, conheça as inovações que moldam o nosso futuro.
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <button onclick="showTab('areas')" class="px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold text-sm hover:shadow-lg hover:shadow-blue-500/25 transition-all">
+                        Explorar Tecnologias
+                    </button>
+                    <button onclick="showTab('impacto')" class="px-6 py-3 rounded-full border border-white/20 text-white font-semibold text-sm hover:bg-white/5 transition-all">
+                        Ver Impacto na Educação
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                <div class="glass rounded-xl p-5 text-center glow">
+                    <div class="text-3xl font-bold stat-number text-blue-400">77%</div>
+                    <div class="text-xs text-gray-500 mt-1">Dos empregos usarão IA em 2026</div>
+                </div>
+                <div class="glass rounded-xl p-5 text-center">
+                    <div class="text-3xl font-bold stat-number text-purple-400">8.000+</div>
+                    <div class="text-xs text-gray-500 mt-1">Exoplanetas confirmados com tech</div>
+                </div>
+                <div class="glass rounded-xl p-5 text-center">
+                    <div class="text-3xl font-bold stat-number text-pink-400">95%</div>
+                    <div class="text-xs text-gray-500 mt-1">Retenção com ensino ativo</div>
+                </div>
+                <div class="glass rounded-xl p-5 text-center">
+                    <div class="text-3xl font-bold stat-number text-green-400">$15Tri</div>
+                    <div class="text-xs text-gray-500 mt-1">Valor da economia digital global</div>
+                </div>
+            </div>
+
+            <!-- O que é Tecnologia -->
+            <div class="glass rounded-2xl p-8 mb-8 border-l-4 border-blue-500">
+                <h2 class="text-2xl font-bold mb-4 text-white">O que é Tecnologia?</h2>
+                <p class="text-gray-400 leading-relaxed mb-4">
+                    Tecnologia é o conjunto de conhecimentos, técnicas, processos e ferramentas que usamos para resolver problemas, 
+                    facilitar tarefas e melhorar a qualidade de vida. Desde a roda até a Inteligência Artificial, a tecnologia 
+                    evoluiu ao longo da história humana, transformando radicalmente a forma como vivemos, trabalhamos e nos comunicamos.
+                </p>
+                <div class="grid md:grid-cols-3 gap-4 mt-6">
+                    <div class="p-4 rounded-lg bg-white/5">
+                        <div class="text-2xl mb-2">🔧</div>
+                        <div class="font-semibold text-sm text-white">Tecnologia Antiga</div>
+                        <div class="text-xs text-gray-500 mt-1">Roda, fogo, agricultura, escrita</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-white/5">
+                        <div class="text-2xl mb-2">💻</div>
+                        <div class="font-semibold text-sm text-white">Tecnologia Moderna</div>
+                        <div class="text-xs text-gray-500 mt-1">Computadores, internet, smartphones</div>
+                    </div>
+                    <div class="p-4 rounded-lg bg-white/5">
+                        <div class="text-2xl mb-2">🤖</div>
+                        <div class="font-semibold text-sm text-white">Tecnologia Emergente</div>
+                        <div class="text-xs text-gray-500 mt-1">IA, quântica, biotecnologia, VR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREAS TECNOLÓGICAS -->
+    <section id="areas" class="hidden-section max-w-6xl mx-auto px-4 pt-24 pb-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-3 gradient-text">Principais Áreas Tecnológicas</h2>
+            <p class="text-gray-400">As tecnologias que estão definindo 2026 e além.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- IA -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-blue-500 to-blue-700 mb-4">🧠</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Inteligência Artificial</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Sistemas que aprendem, raciocinam e tomam decisões. Em 2026, a IA personaliza o aprendizado, 
+                    cria arte, escreve códigos e diagnostica doenças.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                        <span class="text-gray-400">Chatbots e Assistentes Virtuais</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                        <span class="text-gray-400">Reconhecimento Facial e de Voz</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                        <span class="text-gray-400">Carros Autônomos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computação Quântica -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-purple-500 to-purple-700 mb-4">⚛️</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Computação Quântica</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Usa princípios da mecânica quântica para processar informações bilhões de vezes mais rápido 
+                    que computadores tradicionais.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                        <span class="text-gray-400">Criptografia Inquebrável</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                        <span class="text-gray-400">Simulação de Moléculas</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                        <span class="text-gray-400">Otimização Complexa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realidade Virtual/Aumentada -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-pink-500 to-rose-700 mb-4">🥽</div>
+                <h3 class="text-lg font-bold mb-2 text-white">VR / AR / Metaverso</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Mundos virtuais imersivos que misturam o digital com o físico. Usados em educação, 
+                    jogos, treinamento médico e visitas virtuais a museus.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                        <span class="text-gray-400">Aulas Imersivas em 3D</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                        <span class="text-gray-400">Cirurgias Simuladas</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span>
+                        <span class="text-gray-400">Reuniões Virtuais Realistas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internet das Coisas -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-green-500 to-emerald-700 mb-4">📡</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Internet das Coisas (IoT)</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Objetos do dia a dia conectados à internet: geladeiras, lâmpadas, carros, relógios. 
+                    Trocam dados automaticamente para facilitar nossa vida.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                        <span class="text-gray-400">Casas Inteligentes</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                        <span class="text-gray-400">Cidades Conectadas</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                        <span class="text-gray-400">Agricultura de Precisão</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Biotecnologia -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-amber-500 to-orange-700 mb-4">🧬</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Biotecnologia & CRISPR</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Edição de genes, medicina personalizada e organismos sintéticos. O CRISPR permite 
+                    "consertar" DNA, curando doenças genéticas.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span class="text-gray-400">Terapia Gênica</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span class="text-gray-400">Vacinas de RNA Mensageiro</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span class="text-gray-400">Agricultura Transgênica</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Energia Limpa -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-cyan-500 to-teal-700 mb-4">☀️</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Energia Limpa</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Tecnologias sustentáveis: painéis solares de alta eficiência, turbinas eólicas, 
+                    baterias de estado sólido e hidrogênio verde.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        <span class="text-gray-400">Fusão Nuclear (ITER)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        <span class="text-gray-400">Baterias de Estado Sólido</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                        <span class="text-gray-400">Captura de Carbono</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robótica -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-red-500 to-rose-700 mb-4">🤖</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Robótica & Automação</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Robôs humanoides, drones de entrega, braços mecânicos em fábricas. A robótica 
+                    colaborativa trabalha lado a lado com humanos.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                        <span class="text-gray-400">Robôs Humanoides (Tesla Optimus)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                        <span class="text-gray-400">Drones Autônomos</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                        <span class="text-gray-400">Cirurgia Robótica</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blockchain -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-indigo-500 to-violet-700 mb-4">🔗</div>
+                <h3 class="text-lg font-bold mb-2 text-white">Blockchain & Web3</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Tecnologia de registro descentralizado e imutável. Base para criptomoedas, 
+                    contratos inteligentes e identidade digital segura.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                        <span class="text-gray-400">Criptomoedas (Bitcoin, Ethereum)</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                        <span class="text-gray-400">NFTs e Propriedade Digital</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                        <span class="text-gray-400">Contratos Inteligentes</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5G/6G -->
+            <div class="card-hover glass rounded-xl p-6">
+                <div class="tech-icon bg-gradient-to-br from-yellow-500 to-amber-700 mb-4">📶</div>
+                <h3 class="text-lg font-bold mb-2 text-white">5G & Conectividade</h3>
+                <p class="text-xs text-gray-400 mb-3 leading-relaxed">
+                    Redes ultrarrápidas que conectam bilhões de dispositivos instantaneamente. 
+                    O 6G já está em pesquisa para velocidades 100x maiores que o 5G.
+                </p>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                        <span class="text-gray-400">Internet das Coisas em Escala</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                        <span class="text-gray-400">Cirurgia Remota em Tempo Real</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                        <span class="text-gray-400">Carros Conectados (V2X)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUTURO -->
+    <section id="futuro" class="hidden-section max-w-6xl mx-auto px-4 pt-24 pb-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-3 gradient-text">A Evolução da Tecnologia</h2>
+            <p class="text-gray-400">Como chegamos até aqui e para onde vamos.</p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative max-w-3xl mx-auto">
+            <div class="timeline-line"></div>
+            
+            <!-- 1940s -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">Primeiros Computadores</h3>
+                        <p class="text-sm text-gray-400">ENIAC, Colossus. Máquinas enormes que ocupavam salas inteiras e faziam cálculos básicos.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-blue-400 font-bold">1940s</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">Primeiros Computadores</h3>
+                            <p class="text-sm text-gray-400">ENIAC, Colossus. Máquinas enormes que ocupavam salas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1969 -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8">
+                        <span class="text-blue-400 font-bold">1969</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">ARPANET & Internet</h3>
+                            <p class="text-sm text-gray-400">Primeira conexão de redes. O início da internet como conhecemos.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot" style="background: #8b5cf6;"></div>
+                    <div class="md:w-5/12 md:pl-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">ARPANET & Internet</h3>
+                        <p class="text-sm text-gray-400">Primeira conexão de redes entre universidades. O início da internet como conhecemos hoje.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1980s -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">PCs e Celulares</h3>
+                        <p class="text-sm text-gray-400">IBM PC, Macintosh. Computadores pessoais entram nas casas. Celulares surgem.</p>
+                    </div>
+                    <div class="timeline-dot" style="background: #ec4899;"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-pink-400 font-bold">1980s-90s</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">PCs e Celulares</h3>
+                            <p class="text-sm text-gray-400">IBM PC, Macintosh. Computadores pessoais nas casas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2007 -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8">
+                        <span class="text-purple-400 font-bold">2007</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">Era Smartphone</h3>
+                            <p class="text-sm text-gray-400">iPhone revoluciona. Internet na palma da mão.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot" style="background: #f59e0b;"></div>
+                    <div class="md:w-5/12 md:pl-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">Era Smartphone</h3>
+                        <p class="text-sm text-gray-400">Lançamento do iPhone. Internet móvel, apps e redes sociais transformam a sociedade.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2020 -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">IA e Pandemia</h3>
+                        <p class="text-sm text-gray-400">ChatGPT, trabalho remoto, telemedicina. Aceleração digital sem precedentes.</p>
+                    </div>
+                    <div class="timeline-dot" style="background: #10b981;"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-green-400 font-bold">2020-2023</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">IA e Pandemia</h3>
+                            <p class="text-sm text-gray-400">ChatGPT, trabalho remoto, telemedicina. Aceleração digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2026 -->
+            <div class="relative mb-12 pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8">
+                        <span class="text-red-400 font-bold text-xl">2026</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">IA Generativa & Quântica</h3>
+                            <p class="text-sm text-gray-400">Agentes de IA autônomos, computadores quânticos comerciais.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-dot" style="background: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.5);"></div>
+                    <div class="md:w-5/12 md:pl-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">IA Generativa & Quântica</h3>
+                        <p class="text-sm text-gray-400">Agentes de IA autônomos, computadores quânticos comerciais, metaverso educacional, carros totalmente autônomos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Futuro -->
+            <div class="relative pl-8 md:pl-0">
+                <div class="md:flex items-center justify-between">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <h3 class="text-lg font-bold text-white">Horizonte 2030+</h3>
+                        <p class="text-sm text-gray-400">Inteligência Artificial Geral (AGI), interfaces cérebro-computador, colônias em Marte, imortalidade digital.</p>
+                    </div>
+                    <div class="timeline-dot" style="background: #6366f1;"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-indigo-400 font-bold">2030+</span>
+                        <div class="md:hidden mt-2">
+                            <h3 class="text-base font-bold text-white">Horizonte 2030+</h3>
+                            <p class="text-sm text-gray-400">AGI, interfaces cérebro-computador, colônias em Marte.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACTO NA EDUCAÇÃO -->
+    <section id="impacto" class="hidden-section max-w-6xl mx-auto px-4 pt-24 pb-16">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold mb-3 gradient-text">Tecnologia na Educação</h2>
+            <p class="text-gray-400">Como a tech transforma o aprendizado em 2026.</p>
+        </div>
+
+        <!-- Benefícios -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="glass rounded-2xl p-6 border-l-4 border-blue-500">
+                <h3 class="text-xl font-bold mb-4 text-white">✅ Benefícios</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-blue-400 text-sm">1</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Aprendizado Personalizado</div>
+                            <div class="text-xs text-gray-400">IA adapta conteúdo ao ritmo de cada aluno</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-blue-400 text-sm">2</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Aulas Imersivas</div>
+                            <div class="text-xs text-gray-400">VR permite "visitar" Roma Antiga ou células humanas</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-blue-400 text-sm">3</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Acesso Universal</div>
+                            <div class="text-xs text-gray-400">Plataformas online democratizam educação de qualidade</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-blue-400 text-sm">4</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Engajamento</div>
+                            <div class="text-xs text-gray-400">Gamificação aumenta motivação em 60%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass rounded-2xl p-6 border-l-4 border-red-500">
+                <h3 class="text-xl font-bold mb-4 text-white">⚠️ Desafios</h3>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-red-400 text-sm">!</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Desigualdade Digital</div>
+                            <div class="text-xs text-gray-400">Nem todos têm acesso a internet ou dispositivos</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-red-400 text-sm">!</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Dependência de Telas</div>
+                            <div class="text-xs text-gray-400">Excesso de tempo digital afeta saúde mental</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-red-400 text-sm">!</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Privacidade de Dados</div>
+                            <div class="text-xs text-gray-400">Informações dos alunos precisam de proteção</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <span class="text-red-400 text-sm">!</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm text-white">Substituição do Professor?</div>
+                            <div class="text-xs text-gray-400">Tecnologia complementa, mas não substitui o humano</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pirâmide de Aprendizado -->
+        <div class="glass rounded-2xl p-6 mb-8">
+            <h3 class="text-lg font-bold mb-4 text-white">📊 Pirâmide de Aprendizado (William Glasser)</h3>
+            <p class="text-xs text-gray-400 mb-4">A tecnologia potencializa métodos ativos, que têm maior retenção:</p>
+            <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-blue-600 to-blue-400 rounded" style="width: 95%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Ensinar: 95%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-blue-500 to-blue-300 rounded" style="width: 80%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Experimentar: 80%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-purple-500 to-purple-300 rounded" style="width: 50%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Ver e Ouvir: 50%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-gray-600 to-gray-400 rounded" style="width: 30%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Observar: 30%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-gray-700 to-gray-500 rounded" style="width: 20%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Ouvir: 20%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="h-8 bg-gradient-to-r from-gray-800 to-gray-600 rounded" style="width: 10%;"></div>
+                    <span class="text-xs text-gray-400 w-20">Ler: 10%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ferramentas -->
+        <div class="glass rounded-2xl p-6">
+            <h3 class="text-lg font-bold mb-4 text-white">🛠️ Ferramentas Usadas nas Escolas em 2026</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">🤖</div>
+                    <div class="font-semibold text-xs text-white">ChatGPT / Claude</div>
+                    <div class="text-xs text-gray-600 mt-1">Tutores de IA</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">📹</div>
+                    <div class="font-semibold text-xs text-white">Khan Academy</div>
+                    <div class="text-xs text-gray-600 mt-1">Aulas gratuitas</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">🎮</div>
+                    <div class="font-semibold text-xs text-white">Kahoot / Quizizz</div>
+                    <div class="text-xs text-gray-600 mt-1">Gamificação</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">🥽</div>
+                    <div class="font-semibold text-xs text-white">Meta Quest / VR</div>
+                    <div class="text-xs text-gray-600 mt-1">Aulas imersivas</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">📋</div>
+                    <div class="font-semibold text-xs text-white">Google Classroom</div>
+                    <div class="text-xs text-gray-600 mt-1">Gestão de turmas</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">🎨</div>
+                    <div class="font-semibold text-xs text-white">Canva / Figma</div>
+                    <div class="text-xs text-gray-600 mt-1">Design e criatividade</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">💻</div>
+                    <div class="font-semibold text-xs text-white">Scratch / Python</div>
+                    <div class="text-xs text-gray-600 mt-1">Programação</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/5 text-center">
+                    <div class="text-2xl mb-2">🌐</div>
+                    <div class="font-semibold text-xs text-white">Moodle / AVA</div>
+                    <div class="text-xs text-gray-600 mt-1">Ambientes virtuais</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-8 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-xs text-gray-600">Apresentação Escolar • Tecnologia 2026</p>
+            <p class="text-xs text-gray-700 mt-1">Fontes: Geekie Educação, MovPlan, Escolas Conectadas, NASA, Event Horizon Telescope</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('section[id]').forEach(section => {
+                if (['inicio', 'areas', 'futuro', 'impacto'].includes(section.id)) {
+                    section.classList.remove('visible-section');
+                    section.classList.add('hidden-section');
+                }
+            });
+            
+            document.getElementById(tabName).classList.remove('hidden-section');
+            document.getElementById(tabName).classList.add('visible-section');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
